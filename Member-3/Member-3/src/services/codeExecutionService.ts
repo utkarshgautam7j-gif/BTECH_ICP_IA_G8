@@ -39,6 +39,10 @@ const SECRET_PATTERNS: RegExp[] = [
   /github_pat_[A-Za-z0-9_]{20,}/g,
   /sk-[A-Za-z0-9]{20,}/g,
   /Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi,
+  /AKIA[0-9A-Z]{16}/g,
+  /xox[baprs]-[A-Za-z0-9-]{10,}/g,
+  /sk_live_[A-Za-z0-9]{20,}/g,
+  /AIza[0-9A-Za-z_-]{30,}/g,
 ];
 
 /**
