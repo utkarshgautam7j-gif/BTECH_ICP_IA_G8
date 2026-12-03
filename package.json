@@ -1,0 +1,20 @@
+{
+  "name": "btech-icp-ia-g8",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PS08 - AutoDev: Daily AI Code Push System",
+  "workspaces": [
+    "shared",
+    "Member-1/backend",
+    "Member-1/frontend",
+    "Member-2",
+    "Member-3",
+    "Member-4"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=Member-1/frontend",
+    "dev:backend": "npm run dev --workspace=Member-1/backend",
+    "build:shared": "npm run build --workspace=shared",
+    "build": "npm run build:shared && npm run build --workspaces --if-present"
+  }
+}
