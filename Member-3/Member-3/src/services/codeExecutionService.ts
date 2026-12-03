@@ -1,3 +1,4 @@
+
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
@@ -24,7 +25,11 @@ export interface ExecutionLimits {
 export interface ExecutionOutput {
   status: RunStatus;
   executed: boolean;
-  logs: Array<{ level: 'info' | 'warn' | 'error'; message: string; redacted: boolean }>;
+  logs: Array<{
+    level: 'info' | 'warn' | 'error';
+    message: string;
+    redacted: boolean;
+  }>;
   errorMessage?: string;
 }
 
@@ -46,22 +51,27 @@ const SECRET_PATTERNS: RegExp[] = [
 ];
 
 /**
- * Person 3 — Secret Scanning & Log Redaction
+ * Secret Scanning & Log Redaction
  */
 export function scanForSecrets(text: string): string[] {
   const findings: string[] = [];
+
   for (const pattern of SECRET_PATTERNS) {
     if (pattern.test(text)) {
       findings.push(pattern.source);
     }
     pattern.lastIndex = 0;
   }
+
   return findings;
 }
 
-export function redactLogMessage(message: string): { message: string; redacted: boolean } {
+export function redactLogMessage(
+  message: string
+): { message: string; redacted: boolean } {
   let redacted = false;
   let output = message;
+
   for (const pattern of SECRET_PATTERNS) {
     if (pattern.test(output)) {
       redacted = true;
@@ -69,38 +79,77 @@ export function redactLogMessage(message: string): { message: string; redacted: 
     }
     pattern.lastIndex = 0;
   }
+
   return { message: output, redacted };
 }
 
 /**
- * Person 3 — Temporary Workspace Manager
+ * Temporary Workspace Manager
  */
-export async function createTempWorkspace(runId: string): Promise<string> {
-  const dir = path.join(os.tmpdir(), `autodev-run-${runId}`);
-  await fs.mkdir(dir, { recursive: true });
-  return dir;
+export async function createTempWorkspace(
+  runId: string
+): Promise<string> {
+  const safeRunId = runId.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const prefix = `autodev-run-${safeRunId || 'run'}-`;
+
+  return await fs.mkdtemp(
+    path.join(os.tmpdir(), prefix)
+  );
 }
 
-export async function cleanupTempWorkspace(workspacePath: string): Promise<void> {
-  await fs.rm(workspacePath, { recursive: true, force: true });
+export async function cleanupTempWorkspace(
+  workspacePath: string
+): Promise<void> {
+  await fs.rm(workspacePath, {
+    recursive: true,
+    force: true,
+  });
 }
 
 /**
- * Person 3 — Patch Validation & Application
+ * Patch Validation & Application
  */
-export function validatePatch(patch: unknown): { valid: boolean; error?: string } {
+export function validatePatch(
+  patch: unknown
+): { valid: boolean; error?: string } {
   const parsed = structuredPatchSchema.safeParse(patch);
+
   if (!parsed.success) {
-    return { valid: false, error: parsed.error.message };
+    return {
+      valid: false,
+      error: parsed.error.message,
+    };
   }
+
   for (const file of parsed.data.files) {
-    if (file.path.includes('..') || path.isAbsolute(file.path)) {
-      return { valid: false, error: `Unsafe file path in patch: ${file.path}` };
+    const filePath = file.path;
+    const normalizedPath = filePath.replace(/\\/g, '/');
+    const pathSegments = normalizedPath.split('/');
+
+    const unsafePath =
+      filePath.includes('\0') ||
+      path.isAbsolute(filePath) ||
+      path.win32.isAbsolute(filePath) ||
+      /^[a-zA-Z]:/.test(filePath) ||
+      pathSegments.includes('..') ||
+      normalizedPath.startsWith('/') ||
+      normalizedPath.trim() === '';
+
+    if (unsafePath) {
+      return {
+        valid: false,
+        error: `Unsafe file path in patch: ${filePath}`,
+      };
     }
+
     if (scanForSecrets(file.diff).length > 0) {
-      return { valid: false, error: `Potential secret detected in patch for ${file.path}` };
+      return {
+        valid: false,
+        error: `Potential secret detected in patch for ${filePath}`,
+      };
     }
   }
+
   return { valid: true };
 }
 
@@ -109,14 +158,22 @@ export async function applyPatch(
   patch: StructuredPatch
 ): Promise<{ applied: boolean; reason?: string }> {
   const validation = validatePatch(patch);
+
   if (!validation.valid) {
-    return { applied: false, reason: validation.error };
+    return {
+      applied: false,
+      reason: validation.error,
+    };
   }
-  return { applied: false, reason: 'Patch application in isolated container is not yet wired.' };
+
+  return {
+    applied: false,
+    reason: 'Patch application in isolated container is not yet wired.',
+  };
 }
 
 /**
- * Person 3 — Execution & Test Workflow
+ * Execution & Test Workflow
  * Never returns Succeeded without actually executing checks.
  */
 export async function executeAndTest(
@@ -124,6 +181,7 @@ export async function executeAndTest(
   limits: ExecutionLimits = DEFAULT_LIMITS
 ): Promise<ExecutionOutput> {
   const secrets = scanForSecrets(taskTitle);
+
   if (secrets.length > 0) {
     return {
       status: RunStatus.NeedsHuman,
@@ -131,11 +189,13 @@ export async function executeAndTest(
       logs: [
         {
           level: 'error',
-          message: '[safety] Potential secret detected in task input. Marked NEEDS_HUMAN.',
+          message:
+            '[safety] Potential secret detected in task input. Marked NEEDS_HUMAN.',
           redacted: true,
         },
       ],
-      errorMessage: 'Safety check failed: potential secret in input.',
+      errorMessage:
+        'Safety check failed: potential secret in input.',
     };
   }
 
@@ -149,6 +209,7 @@ export async function executeAndTest(
         redacted: false,
       },
     ],
-    errorMessage: 'Test execution environment not yet configured; requires human review.',
+    errorMessage:
+      'Test execution environment not yet configured; requires human review.',
   };
 }
