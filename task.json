@@ -3,12 +3,42 @@
     {
       "id": 1,
       "description": "Create hello.py with a Hello World program",
-      "status": "PENDING"
+      "status": "COMPLETED"
     },
     {
       "id": 2,
       "description": "Create calculator.py with basic arithmetic operations",
-      "status": "PENDING"
+      "status": "COMPLETED"
+    },
+    {
+      "id": 3,
+      "description": "Create a fibonacci.py script",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 4,
+      "description": "Create a Python file named prime_checker.py that checks whether a given number is prime or not",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 5,
+      "description": "Create a Python file named even_odd.py that checks whether a given number is even or odd.",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 6,
+      "description": "Create a Python file named factorial.py that calculates the factorial of a given number.",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 7,
+      "description": "Create a Python file named palindrome.py that checks whether a given string is a palindrome.",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 8,
+      "description": "Create a Python file named factorial.py that calculates the factorial of a given number.",
+      "status": "COMPLETED"
     }
   ]
 }
