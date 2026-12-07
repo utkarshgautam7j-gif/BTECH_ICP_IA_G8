@@ -12,8 +12,8 @@
     },
     {
       "id": 3,
-      "description": "Test task from dashboard API",
-      "status": "PENDING"
+      "description": "Create a fibonacci.py script",
+      "status": "COMPLETED"
     }
   ]
 }
