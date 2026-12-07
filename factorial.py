@@ -16,5 +16,4 @@ if __name__ == "__main__":
             num = int(sys.argv[1])
             print(f"Factorial of {num} is {factorial(num)}")
         except ValueError as e:
-            print(f"Error: {e}", file=sys.stderr)
-            sys.exit(1)
+            print(f"Error: {e}")

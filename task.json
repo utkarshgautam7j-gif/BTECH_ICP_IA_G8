@@ -34,6 +34,11 @@
       "id": 7,
       "description": "Create a Python file named palindrome.py that checks whether a given string is a palindrome.",
       "status": "COMPLETED"
+    },
+    {
+      "id": 8,
+      "description": "Create a Python file named factorial.py that calculates the factorial of a given number.",
+      "status": "COMPLETED"
     }
   ]
 }
