@@ -33,7 +33,7 @@
     {
       "id": 7,
       "description": "Create a Python file named palindrome.py that checks whether a given string is a palindrome.",
-      "status": "PENDING"
+      "status": "COMPLETED"
     }
   ]
 }
