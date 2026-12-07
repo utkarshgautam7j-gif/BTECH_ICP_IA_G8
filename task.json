@@ -8,6 +8,11 @@
     {
       "id": 2,
       "description": "Create calculator.py with basic arithmetic operations",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 3,
+      "description": "Test task from dashboard API",
       "status": "PENDING"
     }
   ]
