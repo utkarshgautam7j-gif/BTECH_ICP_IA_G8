@@ -39,6 +39,16 @@
       "id": 8,
       "description": "Create a Python file named factorial.py that calculates the factorial of a given number.",
       "status": "COMPLETED"
+    },
+    {
+      "id": 9,
+      "description": "write a code of next prime number in c++",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 10,
+      "description": "write house robber code leetcode problem",
+      "status": "COMPLETED"
     }
   ]
 }
